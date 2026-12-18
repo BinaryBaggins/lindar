@@ -4,16 +4,16 @@
 
 ## Context
 
-An input change immediately after a volume press does not establish which device initiated it.
+A controller log misses actions from original remotes, messages exchanged directly between devices and internal changes that have no visible trigger. Older equipment may only expose a front panel.
 
 ## Decision
 
-Record requests, transmissions, observed changes and timeouts as separate local events. Include timestamps, device aliases, transport and a correlation ID when known. Redact secrets and cap retention.
+Allow observation to run independently of control. Record external observations and Lindar actions in a common local timeline with source, timing, coverage and uncertainty. Preserve reported facts separately from explanations. Make missing coverage visible. Keep capture and export under user control.
 
 ## Alternatives and consequences
 
-A current-state snapshot is simpler but loses the ordering needed for diagnosis. The history adds storage and privacy costs.
+Logging only outbound requests is cheap but cannot investigate a system before integration. Capturing every payload creates privacy and storage problems and still misses internal decisions. Selective collectors require explicit coverage metadata and bounded retention.
 
 ## Acceptance check
 
-Replay an uncorrelated TV output change. The timeline displays an unknown cause without attributing it to the preceding command.
+Replay a session with an external input, an observation gap and an unexplained output change while command adapters are disabled. The timeline retains all three, attributes no cause and emits no device commands.

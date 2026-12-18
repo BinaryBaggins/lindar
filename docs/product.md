@@ -20,10 +20,11 @@ Lindar should give the household one place to express what it wants, even when t
 
 ## Scope by stage
 
-1. **Control one room.** Register an existing receiver, show supported controls, send manual commands over the LAN and inspect the outcome. Exercise success, lost feedback and restarts in a simulator and on real equipment.
-2. **Coordinate an activity.** Save named profiles for music and film. Allow users to opt into individual startup and routing rules. Report conflicts instead of repeatedly overriding another controller.
-3. **Improve sound.** Explore a measurement microphone, channel alignment, level matching and room correction. Preserve a bypass and compare before and after at matched loudness. This requires access to the relevant audio channels.
-4. **Add rooms.** Group and ungroup players, adjust zones independently and measure synchronization. Test video lip sync separately from music playback.
+1. **Observe one room.** Record the connections and available evidence sources. Build a local timeline from user annotations and device traffic, including coverage gaps. Compare two runs and export a redacted report. This stage must work before Lindar can control any device.
+2. **Control one room.** Register an existing receiver, show supported controls, send manual commands over the LAN and inspect the outcome. Exercise success, lost feedback and restarts in a simulator and on real equipment.
+3. **Coordinate an activity.** Save named profiles for music and film. Allow users to opt into individual startup and routing rules. Report conflicts instead of repeatedly overriding another controller.
+4. **Improve sound.** Explore a measurement microphone, channel alignment, level matching and room correction. Preserve a bypass and compare before and after at matched loudness. This requires access to the relevant audio channels.
+5. **Add rooms.** Group and ungroup players, adjust zones independently and measure synchronization. Test video lip sync separately from music playback.
 
 An optional agent could explain an interruption using the event history. Any action it performs must use the same permissions and controls as a human client. Ordinary playback must remain available without an agent.
 

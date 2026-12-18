@@ -17,8 +17,9 @@ The plural is what drew us to the name. A choir brings distinct voices together.
 - [Product goals and scope](docs/product.md) describes the intended experience, the first milestone and the longer-term direction.
 - [Architecture decisions](docs/adr/README.md) explains the principles under consideration and their trade-offs.
 - [Architecture sketch](docs/architecture.md) compares implementation options and hardware requirements.
-- [First experiment](docs/first-experiment.md) uses an existing TV and receiver to test one small part of the design.
+- [First experiment](docs/first-experiment.md) investigates unexpected changes to audio routing.
+- [Observation model](docs/observations.md) describes what different generations of equipment can reveal.
 
-## A useful first milestone
+## First milestone — explain what changed
 
-Control one existing amplifier from a phone on the local network, preserve the selected audio path and show what the system could verify. The same interaction should be testable with simulated devices before anyone buys hardware.
+Record a listening session without sending device commands. Put remote inputs, messages between devices and visible state changes on one timeline. Show what was observed, what could have been missed and which questions remain open. Start with a simulated trace, then compare real sessions with and without HDMI connected.

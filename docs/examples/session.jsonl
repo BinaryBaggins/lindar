@@ -1,0 +1,5 @@
+{"session":"demo","id":1,"t_ms":0,"uncertainty_ms":0,"source":"recorder","kind":"session","details":{"synthetic":true,"links":["tv.optical -> converter -> amp.coax","amp.hdmi -> tv.hdmi1"],"coverage":{"cec":"monitor-all","ir":"unavailable","spdif":"unmonitored","panel":"manual"}}}
+{"session":"demo","id":2,"t_ms":1000,"uncertainty_ms":400,"source":"observer","kind":"reading","details":{"subject":"tv","output":"optical"}}
+{"session":"demo","id":3,"t_ms":2200,"uncertainty_ms":10,"source":"cec","kind":"gap","details":{"end_ms":4100,"reason":"collector disconnected"}}
+{"session":"demo","id":4,"t_ms":3000,"uncertainty_ms":400,"source":"observer","kind":"input","details":{"subject":"receiver_remote","button":"volume_down"}}
+{"session":"demo","id":5,"t_ms":5200,"uncertainty_ms":400,"source":"observer","kind":"reading","details":{"subject":"tv","output":"internal_speakers"}}

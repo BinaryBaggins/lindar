@@ -4,14 +4,20 @@
 
 A user chooses the desired setup. A local controller decides which commands to issue. Each device still owns its actual state and may change it without warning. The controller must account for a second remote, a power cycle and devices that never acknowledge a command.
 
-| Component | Responsibility | Candidate for the first experiment |
+## Observation comes first
+
+The first build needs a session recorder, a trace importer and a timeline viewer. Run them locally against a [synthetic session](examples/session.jsonl). Add a monitor for real traffic after the viewer can represent uncertainty and missed events. See the [observation model](observations.md). No command adapter is required to collect or inspect evidence.
+
+## Later control prototype
+
+| Component | Responsibility | Candidate for the control prototype |
 | --- | --- | --- |
 | Client | Submit one action and show its outcome | Mobile web page in SvelteKit |
 | Controller | Validate capabilities, serialize actions per target and assign a request ID | One ASP.NET Core process with a small HTTP API |
 | Device adapter | Translate actions and report available evidence | In-memory fake first, then an ESPHome IR bridge |
 | Event history | Correlate user actions, sends and observations | Local SQLite database with bounded retention |
 
-These are candidates. Start with a single process and a fake adapter. A developer machine is enough. A dedicated Linux host becomes useful when the system needs to stay available with the PC off. Evaluate an existing Home Assistant installation as a host for the first experiment before building a separate service.
+These are candidates. Start with a single process and a fake adapter. A developer machine is enough. A dedicated Linux host becomes useful when the system needs to stay available with the PC off. Evaluate an existing Home Assistant installation as a host for the control prototype before building a separate service.
 
 ## One command, end to end
 

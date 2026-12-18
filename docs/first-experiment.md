@@ -1,34 +1,32 @@
-# First experiment — change volume without changing inputs
+# First experiment — why did the sound move?
 
-## Reference setup
+The question is whether the TV changes its output, the amplifier changes its input, or playback falls silent while both selections appear stable. These outcomes can occur in combination. Diagnose them separately.
 
-Samsung The Frame (LS03D) → optical S/PDIF → CYP AU-D2 set to TOS → coaxial S/PDIF → Philips HTS5590 set to COAX IN.
+## Reference installation
 
-The TV has switched back to its own speakers during use. The receiver has also returned to DISC. Volume control from the Samsung remote worked in some HDMI configurations. These are observations from one setup. No CEC trace identifies the cause. The original Philips remote provides a baseline.
+Music plays in a TV app on a Samsung The Frame LS03D. Optical S/PDIF feeds a CYP AU-D2 set to TOS. Coaxial S/PDIF then feeds COAX IN on a Philips HTS5590. A separate HDMI cable can connect the receiver to HDMI 1 on the TV. The intended audio path stays optical and coaxial throughout.
 
-## Parts and preparation
+Three symptoms have been reported at different times. The TV selected its internal speakers, the receiver displayed DISC, and the receiver displayed COAX IN during silence. No synchronized trace exists for these events. A [similar report for a 2021 Frame](https://eu.community.samsung.com/t5/tv/2021-the-frame-switches-from-optical-to-tv-speaker-at-random/td-p/4503315) establishes a comparable symptom on another generation. Do not assume a shared cause.
 
-Use the existing TV, converter, receiver and Philips remote. For the bridge trial, borrow or use an ESP32 board with a compatible IR receiver and IR transmitter, or an existing local IR bridge that can learn and replay commands. Check that it can distinguish a single press from a held key. A phone on the same network can act as the first controller.
+## Run the comparison
 
-Start at a comfortable low level. Record the initial settings and cable placement. Keep playback in the foreground on the TV throughout each trial. Use the receiver's front panel to check its input and volume.
+1. Sketch each connection, including intermediate converters. Record model, firmware if known, app, output format, CEC settings and initial panel readings. Leave unknown fields empty. Keep the source, track and listening level consistent.
+2. Begin with the existing setup before attaching diagnostic hardware. Use a separate device to timestamp button presses, app transitions, interruptions and visible display changes. Mark opening a menu as an intervention because it can pause playback.
+3. Compare two otherwise equivalent starts. In A keep HDMI 1 connected. In B disconnect HDMI between the TV and the receiver before starting. Keep the same optical path. For each run start playback, wait one minute, press volume down once on the original receiver remote and observe for another minute. Repeat A after B. Record uneventful runs too.
+4. If a suitable CEC monitor is available, repeat the connected run with it attached. Log its coverage and any change in device discovery. Keep Lindar in receive-only mode. If the interface registers itself or transmits probes, label that run as instrumented and active.
+5. At a failure, record what is visible before touching anything. Mark the time and source of each recovery action separately. Save the timeline and restore the previous setup.
 
-## Procedure
+## Read the result
 
-1. **Baseline.** Disconnect HDMI between TV and receiver for this trial. Select optical output and COAX IN. Press volume down once on the Philips remote. Record the before and after values and whether playback continued. If the baseline fails, resolve audio routing first.
-2. **Learn.** Capture three separate short presses of volume down. Check for alternating codes or repeats. Keep the captures private. If the receiver reacts during capture, record the new starting volume.
-3. **Replay.** From the phone, send one press through the bridge. Record the request ID and the observed volume. Repeat for five distinct requests. Resubmit one existing ID to check deduplication.
-4. **Restart.** Power-cycle the receiver and note the selected input before intervening. If necessary, restore COAX IN manually and record that as a separate startup issue. Repeat the volume test.
-5. **Optional comparison.** Reconnect HDMI on the original port and repeat with the same optical path. Change one setting per run. Record any output switch and its timing. Restore the original configuration when finished.
+| Observation | Defensible conclusion |
+| --- | --- |
+| The same symptom occurs with the HDMI link absent | Live commands on that link are unnecessary for this occurrence. |
+| The symptom only appears in connected runs | The HDMI connection is a candidate factor. Disconnecting it also changes discovery and link state. |
+| A system audio message precedes a switch | The order warrants investigation. Compare equivalent successful runs for the same message. |
+| COAX IN remains selected during silence | The label alone cannot establish whether a valid audio stream reached the receiver. Check source playback and signal lock separately if available. |
 
-## Trial record
+## Done when
 
-| Run / request ID | HDMI and CEC settings | TV output before / after | Receiver input before / after | Volume before / after | Playback continuous? | Evidence |
-| --- | --- | --- | --- | --- | --- | --- |
-| Baseline | | | | | | |
-| Bridge | | | | | | |
-| Duplicate | | | | | | |
-| Restart | | | | | | |
+A second person can reconstruct the setup, inspect each run, identify missing evidence and compare successful and failed playback without guessing which events Lindar caused. If the fault does not recur, report that outcome. Finding a root cause is a separate result.
 
-**Pass condition.** Each fresh request produces the same single step as the physical remote, including after restart once the source is selected. A duplicate produces no additional step. No command changes routing or interrupts playback. Record manual recovery separately. Five successes demonstrate feasibility only.
-
-**If the test fails.** A bridge transmission with no volume change points to capture, replay or line of sight. If the volume changes but audio disappears, check both device displays and record the time. A repeated symptom with HDMI disconnected rules out live CEC traffic as a necessary trigger for that run.
+Next, test [manual volume control](volume-control.md) using the recorded baseline.
